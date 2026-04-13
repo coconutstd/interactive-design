@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import MobileContainer from "@/components/MobileContainer";
+import PageTransition from "@/components/PageTransition";
 import "./globals.css";
 
 const geist = Geist({
@@ -21,7 +22,9 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body className={`${geist.variable} antialiased`}>
-        <MobileContainer>{children}</MobileContainer>
+        <MobileContainer>
+          <PageTransition>{children}</PageTransition>
+        </MobileContainer>
       </body>
     </html>
   );
